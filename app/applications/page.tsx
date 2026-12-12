@@ -1,0 +1,3 @@
+import { Corporate, Section, Action } from "@/app/components/eleeveon/Corporate";
+export const metadata = {title:"Applications | Eleeveon"};
+export default function Page(){return <Corporate><Section><h1 className="text-5xl font-semibold">Applications</h1><p className="mt-6 max-w-3xl text-lg leading-8">Explore Eleeveon applications for learning, school operations and interactive experiences.</p><div className="mt-8 flex flex-wrap gap-3"><Action href="/schools">Schools</Action><Action href="/worlds">Worlds</Action><Action href="/learn">Learn</Action><Action href="/rewire">Rewire</Action></div></Section></Corporate>;}

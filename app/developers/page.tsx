@@ -1,0 +1,3 @@
+import { Corporate, Section, Action } from "@/app/components/eleeveon/Corporate";
+export const metadata = {title:"Developer resources | Eleeveon"};
+export default function Page(){return <Corporate><Section><h1 className="text-5xl font-semibold">Developer resources</h1><p className="mt-6 max-w-3xl text-lg leading-8">Explore Eleeveon Engine and Studio. SDK release packages and technical documentation will be published as they become available.</p><div className="mt-8 flex flex-wrap gap-3"><Action href="/engine">Engine</Action><Action href="/studio">Studio</Action><Action href="/docs">Documentation</Action></div></Section></Corporate>;}

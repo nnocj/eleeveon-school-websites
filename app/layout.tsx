@@ -8,7 +8,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "Eleeveon",
   description: "Discover Eleeveon products for learning, creation, exploration and software development.",
-  icons: { icon: "/favicon_io/android-chrome-192x192.png" },
+  icons: { icon: "/branding/eleeveon-parent-logo-layers.png" },
 };
 
 export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {

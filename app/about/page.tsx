@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import BrandImage from "@/app/components/eleeveon/BrandImage";
 import { Corporate, Section, Action } from "@/app/components/eleeveon/Corporate";
 
 export const metadata: Metadata = {
@@ -36,7 +36,7 @@ export default function About() {
           <div className="mt-8"><Action href="/products">Explore our products</Action></div>
         </div>
         <div className="flex min-h-64 items-center justify-center rounded-[2rem] border border-zinc-200 bg-white p-10 shadow-sm dark:border-white/10 dark:bg-zinc-950">
-          <Image src="/branding/eleeveon-parent-logo.png" alt="Eleeveon brand mark" width={256} height={256} className="h-auto max-w-full rounded-2xl" priority/>
+          <BrandImage src="/branding/eleeveon-parent-logo.png" alt="Eleeveon brand mark" width={256} height={256} className="h-auto max-w-full rounded-2xl" priority/>
         </div>
       </div>
     </section>

@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
+import BrandImage from "../../components/eleeveon/BrandImage";
 import Link from "next/link";
 import { PublicThemeBoundary, PublicThemeToggle } from "../../components/eleeveon/PublicTheme";
 import { useEffect, useMemo, useState } from "react";
 
-import eleeveonIcon from "../../../public/favicon_io/android-chrome-192x192.png";
 
 type Feature = {
   icon: string;
@@ -223,10 +222,10 @@ function GridMark() {
   return (
     <span
       aria-hidden="true"
-      className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-zinc-900 dark:ring-white/10"
+      className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-zinc-200 dark:bg-black dark:ring-white/10"
     >
-      <Image
-        src={eleeveonIcon}
+      <BrandImage
+        src="/branding/eleeveon-parent-logo.png"
         alt=""
         width={40}
         height={40}

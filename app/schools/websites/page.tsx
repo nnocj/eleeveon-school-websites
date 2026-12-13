@@ -2,7 +2,8 @@
 
 import BrandImage from "../../components/eleeveon/BrandImage";
 import Link from "next/link";
-import { PublicThemeBoundary, PublicThemeToggle } from "../../components/eleeveon/PublicTheme";
+import { PublicThemeBoundary } from "../../components/eleeveon/PublicTheme";
+import CorporateNavigation from "../../components/eleeveon/CorporateNavigation";
 import { useEffect, useMemo, useState } from "react";
 
 
@@ -381,7 +382,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(24,24,27,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(24,24,27,0.045)_1px,transparent_1px)] bg-size-[44px_44px] mask-[linear-gradient(to_bottom,black,transparent_82%)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.045)_1px,transparent_1px)]" />
       </div>
 
-      <header className="relative z-10 border-b border-zinc-200/80 bg-white/75 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/75">
+      <header className="relative z-50 border-b border-zinc-200/80 bg-white/75 backdrop-blur-xl dark:border-white/10 dark:bg-zinc-950/75">
         <div className="mx-auto flex min-h-16 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:min-h-18 sm:px-8">
           <Link href="/schools/websites" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
             <GridMark />
@@ -395,22 +396,12 @@ export default function Home() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm text-zinc-600 md:flex dark:text-zinc-300">
-            <a href="#features" className="transition hover:text-zinc-950 dark:hover:text-white">
-              Features
-            </a>
-            <a href="#how-it-works" className="transition hover:text-zinc-950 dark:hover:text-white">
-              How it works
-            </a>
-            <a href="#pricing" className="transition hover:text-zinc-950 dark:hover:text-white">
-              Pricing
-            </a>
-            <a href="#platform" className="transition hover:text-zinc-950 dark:hover:text-white">
-              Platform
-            </a>
-          </nav>
-
-          <PublicThemeToggle/>
+          <CorporateNavigation sectionLinks={[
+            { label: "Features", href: "#features" },
+            { label: "How it works", href: "#how-it-works" },
+            { label: "Pricing", href: "#pricing" },
+            { label: "Platform", href: "#platform" },
+          ]}/>
           <a
             href="https://schools.eleeveon.com"
             className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-zinc-950 px-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 sm:px-4 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"

@@ -16,7 +16,7 @@ export function Corporate({children}: {children: ReactNode}) {
           Eleeveon
         </Link>
         <CorporateNavigation>
-          {nav.filter(([,href])=>href!=="/account").map(([name,href])=><Link key={href} href={href} className="hover:underline">{name}</Link>)}<AccountNav/>
+          <AccountNav/>
         </CorporateNavigation>
       </div>
     </header>

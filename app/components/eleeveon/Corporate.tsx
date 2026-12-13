@@ -2,21 +2,22 @@ import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import AccountNav from "./AccountNav";
-import { PublicThemeBoundary, PublicThemeToggle } from "./PublicTheme";
+import { PublicThemeBoundary } from "./PublicTheme";
+import CorporateNavigation from "./CorporateNavigation";
 import { products } from "@/lib/eleeveon/products";
 
 const nav = [["Products","/products"],["Hub","/hub"],["Downloads","/downloads"],["Developers","/developers"],["About","/about"],["Account","/account"]];
 export function Corporate({children}: {children: ReactNode}) {
   return <PublicThemeBoundary className="min-h-screen bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
-    <header className="border-b border-zinc-200 dark:border-white/10">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-3 font-semibold text-lg">
-          <Image src="/branding/eleeveon-parent-logo.png" alt="" width={40} height={40} className="rounded-lg bg-white"/>
+    <header className="relative z-50 border-b border-zinc-200 dark:border-white/10">
+      <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-2 px-4 py-2 sm:px-8 lg:flex-wrap lg:gap-5 lg:py-5">
+        <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 text-base font-semibold sm:gap-3 sm:text-lg">
+          <Image src="/branding/eleeveon-parent-logo.png" alt="" width={40} height={40} className="h-8 w-8 shrink-0 rounded-lg bg-white sm:h-10 sm:w-10"/>
           Eleeveon
         </Link>
-        <nav aria-label="Main navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600 dark:text-zinc-300">
-          {nav.filter(([,href])=>href!=="/account").map(([name,href])=><Link key={href} href={href} className="hover:underline">{name}</Link>)}<AccountNav/><PublicThemeToggle/>
-        </nav>
+        <CorporateNavigation>
+          {nav.filter(([,href])=>href!=="/account").map(([name,href])=><Link key={href} href={href} className="hover:underline">{name}</Link>)}<AccountNav/>
+        </CorporateNavigation>
       </div>
     </header>
     <main>{children}</main>

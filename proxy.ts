@@ -4,7 +4,7 @@ import { isSchoolSlug } from "./lib/eleeveon/reserved-hosts";
 const ROOT_DOMAIN = process.env.NEXT_PUBLIC_ROOT_DOMAIN?.trim().toLowerCase() || "eleeveon.com";
 
 export function proxy(request: NextRequest) {
-  const hostname = (request.headers.get("host") || "").split(":")[0].trim().toLowerCase();
+  const hostname = (request.headers.get("host") || "").split(":")[0].trim().toLowerCase().replace(/\.+$/, "");
   const pathname = request.nextUrl.pathname;
   // Preserve the old product address, including section anchors (browser-managed).
   if (hostname === `websites.${ROOT_DOMAIN}`) {

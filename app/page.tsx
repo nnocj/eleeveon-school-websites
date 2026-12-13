@@ -17,5 +17,16 @@ export default function Home() {
       </div>
     </section>
     <Section><h2 className="mb-8 text-4xl font-semibold tracking-tight">Explore Eleeveon</h2><ProductGrid/></Section>
+    <section className="border-y border-zinc-200 bg-zinc-50 dark:border-white/10 dark:bg-zinc-900">
+      <Section>
+        <div className="grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-center">
+          <div><p className="text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Our purpose</p>
+            <h2 className="mt-4 text-4xl font-semibold tracking-tight">A technology brand built for what comes next.</h2>
+            <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-300">From school operations and learning to interactive worlds and developer technology, we are building purposeful products with a global ambition.</p>
+          </div>
+          <div className="lg:justify-self-end"><Action href="/about">About Eleeveon</Action></div>
+        </div>
+      </Section>
+    </section>
   </Corporate>;
 }

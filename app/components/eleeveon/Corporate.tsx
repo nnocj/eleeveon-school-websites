@@ -1,19 +1,21 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import AccountNav from "./AccountNav";
+import { PublicThemeBoundary, PublicThemeToggle } from "./PublicTheme";
 import { products } from "@/lib/eleeveon/products";
 
-const nav = [["Products","/products"],["Hub","/hub"],["Downloads","/downloads"],["Developers","/developers"],["Company","/about"]];
+const nav = [["Products","/products"],["Hub","/hub"],["Downloads","/downloads"],["Developers","/developers"],["About","/about"],["Account","/account"]];
 export function Corporate({children}: {children: ReactNode}) {
-  return <div className="min-h-screen bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
+  return <PublicThemeBoundary className="min-h-screen bg-white text-zinc-950 dark:bg-zinc-950 dark:text-zinc-100">
     <header className="border-b border-zinc-200 dark:border-white/10">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5 px-5 py-5 sm:px-8">
         <Link href="/" className="flex items-center gap-3 font-semibold text-lg">
-          <Image src="/favicon_io/android-chrome-192x192.png" alt="" width={40} height={40} className="rounded-lg bg-white"/>
+          <Image src="/branding/eleeveon-parent-logo.png" alt="" width={40} height={40} className="rounded-lg bg-white"/>
           Eleeveon
         </Link>
         <nav aria-label="Main navigation" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-600 dark:text-zinc-300">
-          {nav.map(([name,href])=><Link key={href} href={href} className="hover:underline">{name}</Link>)}
+          {nav.filter(([,href])=>href!=="/account").map(([name,href])=><Link key={href} href={href} className="hover:underline">{name}</Link>)}<AccountNav/><PublicThemeToggle/>
         </nav>
       </div>
     </header>
@@ -21,18 +23,18 @@ export function Corporate({children}: {children: ReactNode}) {
     <footer className="border-t border-zinc-200 dark:border-white/10">
       <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
         <div className="flex flex-wrap gap-5 text-sm">{[...nav,["Schools","/schools"],["School Websites","/schools/websites"],["Support","/support"]].map(([name,href])=><Link key={href} href={href} className="hover:underline">{name}</Link>)}</div>
-        <p className="mt-6 text-sm text-zinc-500">© {new Date().getFullYear()} Eleeveon. Technology for learning, creation and exploration.</p>
+        <p className="mt-6 text-sm text-zinc-500">© {new Date().getFullYear()} Eleeveon. Create. Learn. Explore. Build.</p>
       </div>
     </footer>
-  </div>;
+  </PublicThemeBoundary>;
 }
 export function Section({children}: {children: ReactNode}) {
   return <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20">{children}</section>;
 }
 export function ProductGrid() {
   return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {products.filter(p=>!p.slug.includes("/")).map((p,i)=><Link key={p.slug} href={`/${p.slug}`} className="group rounded-3xl border border-zinc-200 p-7 transition hover:border-blue-500 dark:border-white/15">
-      <div className="mb-6 h-1.5 w-12 rounded-full" style={{background:["#d9a72d","#3474dd","#189c76"][i%3]}}/>
+    {products.filter(p=>!p.slug.includes("/")).map(p=><Link key={p.slug} href={`/${p.slug}`} className="group rounded-3xl border border-zinc-200 p-7 transition hover:border-blue-500 dark:border-white/15">
+      <Image src={`/branding/products/${p.slug}.png`} alt="" width={64} height={64} className="mb-5 rounded-xl"/>
       <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">{p.category} · {p.status}</p>
       <h2 className="mt-3 text-2xl font-semibold tracking-tight">{p.name}</h2>
       <p className="mt-3 leading-7 text-zinc-600 dark:text-zinc-300">{p.description}</p>
@@ -49,7 +51,7 @@ export function ProductPage({slug}: {slug:string}) {
   if (!p) return null;
   return <Corporate><Section>
     <p className="text-sm font-semibold text-blue-600 dark:text-blue-400">{p.category} / {p.status}</p>
-    <h1 className="mt-5 max-w-4xl text-5xl font-semibold tracking-tight sm:text-7xl">{p.name}</h1>
+    <Image src={`/branding/products/${slug.split("/").pop()}.png`} alt="" width={96} height={96} className="mt-5 rounded-2xl"/><h1 className="mt-5 max-w-4xl text-5xl font-semibold tracking-tight sm:text-7xl">{p.name}</h1>
     <p className="mt-6 max-w-3xl text-xl leading-9 text-zinc-600 dark:text-zinc-300">{p.description}</p>
     <div className="mt-8 rounded-2xl border border-zinc-200 p-5 dark:border-white/15"><p className="font-medium">{p.detail}</p></div>
     <div className="mt-8 flex flex-wrap items-center gap-4">

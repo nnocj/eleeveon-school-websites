@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { PublicThemeBoundary, PublicThemeToggle } from "../../components/eleeveon/PublicTheme";
 import { useEffect, useMemo, useState } from "react";
 
 import eleeveonIcon from "../../../public/favicon_io/android-chrome-192x192.png";
@@ -374,7 +375,7 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white text-zinc-950 selection:bg-zinc-950 selection:text-white dark:bg-zinc-950 dark:text-white dark:selection:bg-white dark:selection:text-zinc-950">
+    <PublicThemeBoundary as="main" className="min-h-screen overflow-x-hidden bg-white text-zinc-950 selection:bg-zinc-950 selection:text-white dark:bg-zinc-950 dark:text-white dark:selection:bg-white dark:selection:text-zinc-950">
       <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-195 overflow-hidden">
         <div className="absolute left-1/2 -top-85 h-170 w-170 -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(47,111,237,0.18),rgba(47,111,237,0)_68%)]" />
         <div className="absolute -right-55 top-48 h-120 w-120 rounded-full bg-[radial-gradient(circle,rgba(138,92,246,0.12),rgba(138,92,246,0)_70%)]" />
@@ -410,6 +411,7 @@ export default function Home() {
             </a>
           </nav>
 
+          <PublicThemeToggle/>
           <a
             href="https://schools.eleeveon.com"
             className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-full bg-zinc-950 px-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-zinc-800 sm:px-4 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
@@ -767,6 +769,6 @@ export default function Home() {
           </div>
         </div>
       </footer>
-    </main>
+    </PublicThemeBoundary>
   );
 }

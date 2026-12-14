@@ -58,7 +58,10 @@ export function begin(req:NextRequest, provider:"default"|"google" = "default") 
   url.search = new URLSearchParams({client_id:CLIENT,redirect_uri:cfg.callback,response_type:"code",
     scope:"openid profile email",state:flow.state,code_challenge:challenge(flow.verifier),code_challenge_method:"S256"}).toString();
   // Fixed broker alias; never accept an identity-provider URL or hint from the browser.
-  if (provider === "google") url.searchParams.set("kc_idp_hint","google");
+  if (provider === "google") {
+    url.searchParams.set("kc_idp_hint","google");
+    url.searchParams.set("prompt","login");
+  }
   const r = hardened(NextResponse.redirect(url,303));
   r.cookies.set(FLOW_COOKIE,seal(flow,cfg.key),{...options,maxAge:600});
   return r;
@@ -112,7 +115,19 @@ export function end(req:NextRequest) {
   const cfg=accountConfig();
   if(!cfg) return unavailable();
   if(!postOK(req,cfg)) return hardened(new NextResponse("Forbidden",{status:403}));
-  const r=clearFlow(home(cfg,"signed-out"));
+  const logoutUrl = new URL(
+    cfg.issuer + "/protocol/openid-connect/logout"
+  );
+
+  logoutUrl.searchParams.set("client_id", CLIENT);
+  logoutUrl.searchParams.set(
+    "post_logout_redirect_uri",
+    cfg.origin + "/account"
+  );
+
+  const r = clearFlow(
+    hardened(NextResponse.redirect(logoutUrl, 303))
+  );
   r.cookies.set(SESSION_COOKIE,"",{...options,maxAge:0});
   return r;
 }

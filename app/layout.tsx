@@ -7,7 +7,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   title: "Eleeveon",
-  description: "Discover Eleeveon products for learning, creation, exploration and software development.",
+  description: "Eleeveon Schools brings academic management, finance and educational document production together.",
   icons: { icon: "/branding/eleeveon-parent-logo-layers.png" },
 };
 

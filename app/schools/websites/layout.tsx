@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
-export const metadata: Metadata = { title:"School Websites | Eleeveon", description:"Discover website publishing as part of Eleeveon Schools.", alternates:{canonical:"https://eleeveon.com/schools/websites"} };
-export default function Layout({children}:{children:ReactNode}) { return children; }
+import {redirect} from "next/navigation";
+export const metadata={title:"Eleeveon",robots:{index:false,follow:true}};
+export default function Layout({children:_children}:{children:import("react").ReactNode}){redirect("/schools");}

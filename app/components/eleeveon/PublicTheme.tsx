@@ -1,6 +1,8 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 
+import {usePublicRegion} from "./PublicRegion";
+
 type Mode = "light" | "dark";
 type Preference = Mode | "system";
 const CHANGE_EVENT = "eleeveon-public-theme-change";
@@ -73,4 +75,12 @@ export function PublicThemeSelector() {
       </button>)}
     </div>
   </div>;
+}
+
+export function PublicBrandThemeToggle({children}:{children:ReactNode}) {
+  const theme = useContext(ThemeContext);
+  const {t}=usePublicRegion();
+  const label=t(theme?.mode==="dark"?"light":"dark");
+  return <button type="button" aria-label={label} title={label} disabled={!theme?.mode}
+    onClick={theme?.toggle} className="inline-flex shrink-0 items-center justify-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">{children}</button>;
 }

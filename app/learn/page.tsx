@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
-import { ProductPage } from "@/app/components/eleeveon/Corporate";
-export const metadata: Metadata = {title: "Eleeveon Learn | Eleeveon", description: "A planned platform for structured learning, independent study and interactive educational content.", alternates: {canonical: "https://eleeveon.com/learn"}};
-export default function Page() { return <ProductPage slug="learn"/>; }
+import {redirect} from "next/navigation";
+export const metadata={title:"Eleeveon",robots:{index:false,follow:true}};
+export default function Page(){redirect("/schools");}

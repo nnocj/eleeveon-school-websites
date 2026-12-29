@@ -52,7 +52,7 @@ export function CountrySelector(){
     document.addEventListener("pointerdown",outside);
     return()=>document.removeEventListener("pointerdown",outside);
   },[open]);
-  return <div ref={root} className="relative shrink-0" onBlur={e=>{if(e.relatedTarget instanceof Node&&!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}
+  return <div ref={root} className="relative flex shrink-0 items-center min-[641px]:gap-2" onBlur={e=>{if(e.relatedTarget instanceof Node&&!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}
       onKeyDown={e=>{if(e.key==="Escape")setOpen(false);}}>
     <label title={countryName(country,locale)} className="relative flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-zinc-200 px-2.5 hover:bg-zinc-100 focus-within:ring-2 focus-within:ring-blue-500 dark:border-white/20 dark:hover:bg-white/10 sm:px-3">
       <CountryFlag country={country}/>
@@ -63,11 +63,11 @@ export function CountrySelector(){
         {COUNTRY_CODES.map(code=><option key={code} value={code}>{countryName(code,locale)} ({code})</option>)}
       </select>
     </label>
-    {open&&<div className="absolute end-0 top-full z-[80] mt-2 w-48 rounded-xl border border-zinc-200 bg-white p-3 text-sm shadow-lg dark:border-white/15 dark:bg-zinc-950">
-      <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400" htmlFor="corporate-language">{t("language")}</label>
-      <select id="corporate-language" className="mt-2 w-full rounded-md border border-zinc-200 bg-white p-2 dark:border-white/20 dark:bg-zinc-900" value={locale} onChange={e=>{if(isLocale(e.target.value))selectLocale(e.target.value);setOpen(false);}}>
+    <div className={`${open?"block":"hidden"} absolute end-0 top-full z-[80] mt-2 w-48 rounded-xl border border-zinc-200 bg-white p-3 text-sm shadow-lg dark:border-white/15 dark:bg-zinc-950 min-[641px]:static min-[641px]:block min-[641px]:mt-0 min-[641px]:w-auto min-[641px]:border-0 min-[641px]:bg-transparent min-[641px]:p-0 min-[641px]:shadow-none min-[641px]:dark:bg-transparent`}>
+      <label className="block text-xs font-medium text-zinc-500 dark:text-zinc-400 min-[641px]:sr-only" htmlFor="corporate-language">{t("language")}</label>
+      <select id="corporate-language" className="mt-2 w-full rounded-md border border-zinc-200 bg-white p-2 text-sm dark:border-white/20 dark:bg-zinc-900 min-[641px]:mt-0 min-[641px]:h-10 min-[641px]:w-auto min-[641px]:rounded-full min-[641px]:py-0 min-[641px]:ps-3 min-[641px]:pe-2" value={locale} onChange={e=>{if(isLocale(e.target.value))selectLocale(e.target.value);setOpen(false);}}>
         {LANGUAGES.map(l=><option key={l} value={l} lang={l}>{LOCALES[l]}</option>)}
       </select>
-    </div>}
+    </div>
   </div>;
 }
